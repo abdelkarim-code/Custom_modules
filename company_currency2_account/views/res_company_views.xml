@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_company_form_inherit_currency2" model="ir.ui.view">
+    <field name="name">res.company.form.inherit.currency2</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="base.view_company_form"/>
+    <field name="arch" type="xml">
+
+      <!-- Insert currency2 right after currency_id -->
+      <xpath expr="//page[@name='general_info']//field[@name='currency_id']" position="after">
+        <field name="currency2_id"
+               options="{'no_create': True, 'no_open': True}"
+               id="company_currency2"
+               context="{'active_test': False}"/>
+      </xpath>
+
+    </field>
+  </record>
+</odoo>
